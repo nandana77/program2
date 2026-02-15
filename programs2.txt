@@ -1,0 +1,173 @@
+ 1.linked list using binary search tree
+
+
+#include<stdio.h>
+#include<conio.h>
+struct btree{
+{
+int data;
+struct btree *left;
+struct btree *right;
+};
+struct btree *root,*temp;
+void create(){
+temp=(struct *btree)malloc(sizeof(struct btree));
+int n;
+scanf("%d",&n);
+temp->data=n;
+temp->right=temp->left=NULL;
+}
+
+void insert(struct btree *t)
+{
+if(t->data < temp->data && t->right!=NULL){
+insert(t->right);+
+}
+else if(t->data < temp->data && t-> right == NULL){
+t->right=temp;
+}
+else if(t->data > temp->data && t->left !=NULL){
+insert(t->left);
+}
+else if (t->data > tmp -> data && t->left == NULL){
+t->left=temp;
+}
+}
+
+void inorder(struct btree *t)
+{
+if(root == NULL)
+{
+printf("No elements");
+return;
+}
+if(t->left!=NULL)
+{
+inorder(t->left);
+}
+printf("%d",t->data);
+if(t->right!=NULL)
+{
+inorder(t->right);
+}
+}
+
+void preorder(struct btree *t)
+{
+if(root == NULL)
+{
+printf("NO element ");
+return;
+}
+printf("&d",t->data);
+if(t->left!=NULL)
+preorder(t->left);
+if(t->right!=NULL)
+perorder(t->right);
+}
+
+
+void postorder(struct btree *t)
+{
+if(root == NULL)
+{
+printf("No element");
+return;
+}
+if(t->left!=NULL)
+postorder(t->left);
+if(t->right!=NULL)
+postorder (t->right);
+printf("%d",t->data);
+}
+
+
+
+
+
+
+
+
+
+int main()
+{
+int n;
+scanf("%d",&n);
+root=0;
+for(int i=0;i<n;i++)
+{
+create();
+if(root == NULL)
+root=temp;
+else
+insert(root);
+}
+inorder(root);
+printf("\n");
+preorder(root);
+printf("\nlinkedlist using stack
+
+
+#include<stdio.h>
+#include<stdlib.h>
+struct Node{
+	int data;
+	struct Node *next;
+}
+struct Node *head=NULL;
+
+void push(int val)
+{
+struct Node *newnode=malloc(sizeof(struct Node));
+newnode->data=val;
+newnode->next=head;
+head=newnode;
+}
+void pop()
+{
+struct Node *temp;
+if(head==NULL)
+{
+printf("Stack is Empty");
+}
+else
+{
+printf("Popped elements = %d\n",head->data);
+temp=head;
+head=head->next;
+free(temp);
+}
+}
+void printlist()
+{
+struct Node *temp=head;
+while(temp!=NULL)
+{
+printf("%d->",temp->data);
+temp=temp->next;
+}
+printf("NULL\n");
+}
+int main()
+{
+push(10);
+push(20);
+push(30);
+printf("Linked List\n");
+printlist();
+printf("After the pop,the new linked list\n");
+printlist();
+pop();
+printf("After the pop\n");
+printlist();
+pop();
+return 0;
+}");
+postorder(root);
+}
+
+
+
+
+
+2.
